@@ -1,11 +1,13 @@
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
+import { cleanCode, privacySentence } from './src/analyticsCore.ts';
 
 // Absolute site URL for link previews (og:image must be absolute for most crawlers).
 // Set SITE_URL when building for a real host, e.g. SITE_URL=https://you.github.io/searchcase npm run build.
 // Without it the tags fall back to relative paths, which still work for local previews.
 const SITE_URL = (process.env.SITE_URL ?? '').replace(/\/+$/, '');
+const ANALYTICS_ON = cleanCode(process.env.VITE_GOATCOUNTER_CODE) !== '';
 function linkPreview(): Plugin {
   return {
     name: 'searchcase-link-preview',
@@ -13,7 +15,7 @@ function linkPreview(): Plugin {
     transformIndexHtml: (html, ctx) => {
       const sub = ctx.path.replace(/^\//, '').replace(/index\.html$/, '');
       const up = sub ? '../'.repeat(sub.split('/').filter(Boolean).length) : './';
-      return html.replaceAll('%OG_IMAGE%', SITE_URL ? SITE_URL + '/og.png' : up + 'og.png').replaceAll('%SITE_URL%', SITE_URL ? SITE_URL + '/' + sub : './');
+      return html.replaceAll('%OG_IMAGE%', SITE_URL ? SITE_URL + '/og.png' : up + 'og.png').replaceAll('%PRIVACY_SENTENCE%', privacySentence(ANALYTICS_ON)).replaceAll('%SITE_URL%', SITE_URL ? SITE_URL + '/' + sub : './');
     },
   };
 }
@@ -49,7 +51,7 @@ function inlineCss(): Plugin {
 
 // Content-Security-Policy for production hosts. Kept identical to vercel.json and netlify.toml (a unit test checks),
 // and applied to `vite preview` so the e2e suite runs under the same policy.
-export const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'";
+export const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.goatcounter.com; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'";
 
 // base './' so the built site works from any static host or sub-path (GitHub Pages, S3, Netlify, Vercel, a zip).
 export default defineConfig({

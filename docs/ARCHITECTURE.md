@@ -21,7 +21,7 @@ flowchart LR
   Build["scripts/build-sba-data.ts<br/>(offline)"] --> Data
 ```
 
-Everything inside the "Browser" box ships as static files. The only network request the app makes is to fetch its own JSON data file; the Content-Security-Policy (`connect-src 'self'`) forbids anything else.
+Everything inside the "Browser" box ships as static files. The only network request the app makes is to fetch its own JSON data file; the Content-Security-Policy (`connect-src 'self'`) forbids anything else. The one optional exception is `src/analytics.ts`, an image request to GoatCounter with a page path or a fixed event name (never a deal), off unless a build sets `VITE_GOATCOUNTER_CODE`.
 
 ## Layers
 

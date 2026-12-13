@@ -94,7 +94,7 @@ export function Welcome({ onDeal, onExample, onPaste, onCases }: { onDeal: (d: D
           <button type="submit" className="btn btn--primary btn--lg" data-testid="qs-submit">
             Build my model →
           </button>
-          <p className="qs__fine">Everything stays in this browser. You can refine every assumption afterwards.</p>
+          <p className="qs__fine">Your deal stays in this browser. You can refine every assumption afterwards.</p>
         </form>
         <div className="welcome__side">
           <div className="card welcome__alt">

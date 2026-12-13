@@ -15,7 +15,10 @@ describe('deploy readiness', () => {
     expect(v).toBe(csp);
     expect(read('netlify.toml')).toContain('Content-Security-Policy = "' + csp + '"');
     expect(csp).toContain("connect-src 'self'");
-    expect(csp).not.toMatch(/https?:/);
+    // The only allowed outside origin is GoatCounter's count image (img-src); scripts and connections stay on this site.
+    expect([...csp.matchAll(/https?:\/\/[^\s;]+/g)].map((x) => x[0])).toEqual(['https://*.goatcounter.com']);
+    expect(/img-src[^;]*https:\/\/\*\.goatcounter\.com/.test(csp)).toBe(true);
+    expect(/(script|connect|default)-src[^;]*https?:/.test(csp)).toBe(false);
   });
 
   it('builds with a relative base so GitHub Pages sub-paths work', () => {
@@ -32,6 +35,7 @@ describe('deploy readiness', () => {
     expect(png.readUInt32BE(16)).toBe(1200);
     expect(png.readUInt32BE(20)).toBe(630);
     expect(read('LICENSE')).toContain('MIT License');
-    expect(read('PRIVACY.md')).toContain('no analytics');
+    expect(read('PRIVACY.md')).toContain('GoatCounter');
+    expect(read('PRIVACY.md')).toContain('never leaves your browser');
   });
 });

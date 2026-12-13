@@ -16,6 +16,7 @@ import { SBA } from './model/sba';
 import { Segmented } from './ui/fields';
 import { irrText, mult, pct, usd } from './ui/format';
 import { GlossaryList, LearnProvider, Term, Tour, TOUR } from './ui/learn';
+import { ANALYTICS_ON, privacySentence, track, type AnalyticsEvent } from './analytics';
 import { FirstRunTour, type TourView } from './ui/FirstRunTour';
 import { PasteListing } from './ui/PasteListing';
 import { CompareLazy as Compare, FinancialsLazy, StructureLazy, IndustryLazy, LoiLazy as LoiView, MemoLazy as Memo, LoanPackageLazy as LoanPackageView, OptimizerLazy, InvestorLazy, PipelineLazy as Pipeline, CasesLazy as CasesView, OwnLazy, BoardLazy, ResultsLazy, InputsPanelLazy, ChecklistLazy, preloadViews } from './ui/prefetch';
@@ -126,6 +127,16 @@ export default function App() {
     saveJSON('searchcase:tour-done', true);
   }, []);
   const tourGo = useCallback((v: TourView) => setView(v), []);
+  // Usage counts (names only, no deal data; see src/analytics.ts). A link that opens an example counts as "example opened".
+  useEffect(() => {
+    if (readHash().sample) track('example-opened');
+  }, []);
+  useEffect(() => {
+    if (welcome) return;
+    const ev: Partial<Record<View, AnalyticsEvent>> = { optimize: 'optimizer-run', loi: 'loi-generated', package: 'loan-package-generated', investor: 'investor-onepager-opened' };
+    const name = ev[view];
+    if (name) track(name);
+  }, [view, welcome]);
   const [glossary, setGlossary] = useState(false);
   const [docsOpen, setDocsOpen] = useState(false);
   const docsRef = useRef<HTMLDivElement>(null);
@@ -210,7 +221,10 @@ export default function App() {
       else if (h.caseKey && findCaseVariant(h.caseKey)) setInputs(findCaseVariant(h.caseKey)!.variant.inputs);
       else if (h.sample) {
         const smp = SAMPLES.find((x) => x.id === h.sample);
-        if (smp) setInputs(smp.inputs);
+        if (smp) {
+          setInputs(smp.inputs);
+          track('example-opened');
+        }
       }
     };
     window.addEventListener('hashchange', onHash);
@@ -272,6 +286,7 @@ export default function App() {
     const url = window.location.origin + window.location.pathname + '#d=' + enc;
     try {
       await navigator.clipboard.writeText(url);
+      track('share-link-copied');
       say('Link copied. It holds the whole deal, so no account is needed.');
     } catch {
       window.prompt('Copy this link', url);
@@ -283,6 +298,7 @@ export default function App() {
     try {
       const { exportXlsx } = await import('./export/xlsx');
       download(await exportXlsx(inputs), slug(inputs.name) + '-SearchCase.xlsx');
+      track('excel-export');
       say('Excel model downloaded, with live formulas.');
     } catch (e) {
       say('Export failed: ' + (e as Error).message);
@@ -297,6 +313,7 @@ export default function App() {
     try {
       const { lenderPackage } = await import('./export/package');
       download(await lenderPackage(model, checklist, guarantor), slug(inputs.name) + '-lender-package.zip');
+      track('lender-package-export');
       say('Lender package downloaded: memo, loan package, Excel model and diligence checklist.');
     } catch (e) {
       say('Package failed: ' + (e as Error).message);
@@ -360,6 +377,7 @@ export default function App() {
     const s = SAMPLES.find((x) => x.id === id);
     if (s) {
       setInputs(s.inputs);
+      track('example-opened');
       say('Loaded example: ' + s.title);
     }
   };
@@ -699,8 +717,7 @@ export default function App() {
               }
             />
             <footer className="foot">
-              SBA rules from SOP 50 10 8.1 (effective Oct 1, 2026) and the FY2027 fee notice. A screening tool, not investment advice. Private by design: everything runs in your browser, with no
-              accounts, analytics or server. Deals live only in your link and this browser's storage.
+              SBA rules from SOP 50 10 8.1 (effective Oct 1, 2026) and the FY2027 fee notice. A screening tool, not investment advice. {privacySentence(ANALYTICS_ON)} Deals live only in your link and this browser's storage.
             </footer>
           </main>
         </div>
@@ -779,6 +796,7 @@ export default function App() {
         {welcome ? (
           <Welcome
             onDeal={(d) => {
+              track('deal-created');
               setInputs(d);
               setWelcome(false);
               setView('model');
@@ -786,7 +804,10 @@ export default function App() {
             }}
             onExample={(id) => {
               const smp = SAMPLES.find((x) => x.id === id);
-              if (smp) setInputs(smp.inputs);
+              if (smp) {
+                setInputs(smp.inputs);
+                track('example-opened');
+              }
               setWelcome(false);
               setView('model');
             }}
@@ -811,6 +832,8 @@ export default function App() {
           onApply={(deal) => {
             // A new deal: keep the one being worked on in this browser's saved deals first, unless it is a sample.
             if (!welcome && !inputs.isExample) saveDeal(true);
+            track('listing-pasted');
+            track('deal-created');
             setInputs(deal);
             if (welcome) setWelcome(false);
             setView('model');

@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { track } from '../analytics';
 import { EmptyState } from './states';
 import { bestIndex, compareDeals, METRICS, verdict, type CompareInput, type Fmt } from '../model/compare';
 import { CASES } from '../model/cases';
@@ -64,6 +65,10 @@ export function Compare({ current, saved, onOpen, onBack }: { current: DealInput
 
   const rows = useMemo(() => rankSelected(sel, buildOptions(current, saved)), [sel, current, saved]);
   const v = useMemo(() => verdict(rows), [rows]);
+  const comparing = rows.length >= 2;
+  useEffect(() => {
+    if (comparing) track('compare-used');
+  }, [comparing]);
 
   return (
     <div className="page">

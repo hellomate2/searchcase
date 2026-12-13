@@ -32,6 +32,8 @@ jobs:
       - run: npm run build
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          # Optional usage counts. Set the repository variable GOATCOUNTER_CODE (Settings → Secrets and variables → Actions → Variables); empty = analytics off.
+          VITE_GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

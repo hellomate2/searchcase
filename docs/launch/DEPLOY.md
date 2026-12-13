@@ -24,6 +24,12 @@ SITE_URL=https://YOUR-DOMAIN npm run build    # output: dist/
 
 Without `SITE_URL` the build still works, but the image tags fall back to relative paths and **the X card will show no image**. The prebuilt `dealscout-dist.zip` was built without it, so rebuild it with your URL before you deploy.
 
+## Optional: usage counts (GoatCounter)
+
+1. Create a free site at https://www.goatcounter.com/signup (site code = the part before `.goatcounter.com`).
+2. Set the code: GitHub repo → Settings → Secrets and variables → Actions → Variables → `GOATCOUNTER_CODE`. Or locally: `VITE_GOATCOUNTER_CODE=yourcode SITE_URL=… npm run build`.
+3. Re-run the Pages workflow. The dashboard is `https://<code>.goatcounter.com`. With no code, nothing is sent and the page says the site uses no analytics.
+
 ## Option A: GitHub Pages (free; needs a GitHub account)
 
 1. Create a repository and push this folder to `main`.

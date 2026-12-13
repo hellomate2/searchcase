@@ -4,7 +4,7 @@
 
 Paste a listing (or type three numbers) and SearchCase sizes the SBA 7(a) loan, checks the deal against the SBA's rules, tests whether the business can carry the debt, calculates returns for buyers and investors, and shows how often it breaks. Free, in your browser, no account.
 
-`SBA SOP 50 10 8.1` · `949,395 SBA loans analyzed` · `380 automated tests` · `80,136 Excel formulas reconciled, 0 mismatches` · `Lighthouse 100 / 100 / 100 / 100 (landing), 97–99 / 100 / 100 / 100 (modeler, mobile)` · `No server, no tracking` · `MIT license`
+`SBA SOP 50 10 8.1` · `949,395 SBA loans analyzed` · `387 automated tests` · `80,136 Excel formulas reconciled, 0 mismatches` · `Lighthouse 100 / 100 / 100 / 100 (landing), 97–99 / 100 / 100 / 100 (modeler, mobile)` · `No server, no cookies` · `MIT license`
 
 ![SearchCase demo: landing page, quick start, a case study where a restaurant fails the lender's test after a quality-of-earnings review, red flags, Own mode covenants, Excel export, SBA loan package](docs/searchcase-demo.gif)
 
@@ -34,7 +34,7 @@ Open the modeler, enter an asking price, revenue and cash flow, and press **Buil
 
 SearchCase is a browser-based deal modeler and search workspace for people buying a small business, whether through a traditional search fund, a self-funded search, or a first SBA-backed acquisition. Paste a listing and it sizes the SBA 7(a) loan and fees, checks the deal against current SBA rules, projects debt coverage and cash flow, and calculates returns for both the buyer and the investors. It also flags in plain English what could break the deal, and a Monte Carlo simulation shows how often it breaks. An **Industry data** tab grounds all of this in real history: 949,395 SBA 7(a) loan records (FY2010 to Sep 30, 2026) from SBA's public FOIA data, aggregated by NAICS code into loan sizes, charge-off rates and the lenders that actually make acquisition loans in each state. A **Financials** workbench turns the seller's 3-year P&L into a quality-of-earnings view (mapping, trends, anomaly flags and a tracked adjustment ledger) and sets the net working capital peg, and a **Structure** view models asset vs. stock purchases, the buyer's tax shield, the seller's after-tax proceeds and the price/terms combinations that work for both sides (simplified, not tax advice, with IRS citations). Every result can be exported as an Excel model with live formulas, a one-page memo, a draft LOI, a one-page summary for investors, a lender package, or a share link. You can add up to three **add-on acquisitions** (roll-up) with their own price, financing and phased-in synergies, and see a value-creation bridge that splits returns into EBITDA growth, multiple arbitrage and debt paydown. After close, **Own** mode tracks monthly or quarterly actuals against the plan, tests the lender's DSCR and senior leverage covenants with headroom and an early warning of when a breach would land at the current trend, and generates a printable quarterly **board pack** and an investor update you can copy. Around the model sits a search workspace: side-by-side deal comparison with SBA pass/fail and a plain-English verdict, a pipeline board from first listing to close, a diligence checklist for each deal, and a learn mode that explains every concept.
 
-It runs entirely in the browser. There is no server, no account and no tracking. A deal lives in the URL. Saved deals, the pipeline, checklists and LOI terms live in your own browser's storage, and you can move them with JSON export/import.
+It runs entirely in the browser. There is no server, no account and no cookies; deal data never leaves your browser. A deal lives in the URL. Saved deals, the pipeline, checklists and LOI terms live in your own browser's storage, and you can move them with JSON export/import.
 
 > All four sample deals are **illustrative examples with invented numbers**, labeled as such in the app, the memo and the export. They are not real listings.
 
@@ -284,7 +284,7 @@ Every input was fuzzed (NaN, ±Infinity, 1e308, negatives, wrong types, oversize
 npm install
 npm run dev          # landing at http://localhost:5173/, modeler at http://localhost:5173/app/
 npm run build        # static site in dist/ (relative paths, so it deploys to any static host or subfolder)
-npm test             # 319 tests: model, case studies, owner's-guide numbers, add-ons, own mode, landing-page numbers, quick start, number formatting, Monte Carlo, workflow, document exports, SBA aggregation, QoE, NWC, structure & seller taxes,
+npm test             # 326 tests: model, case studies, owner's-guide numbers, add-ons, own mode, landing-page numbers, quick start, number formatting, Monte Carlo, workflow, document exports, SBA aggregation, QoE, NWC, structure & seller taxes,
                      # Excel reconciliation, external benchmarks, numpy-financial cross-checks, property tests, hardening, deploy config
 npm run e2e          # builds, then 61 Playwright end-to-end tests against the production build (served with the production CSP)
 python3 scripts/npf-fixtures.py   # optional: regenerate the numpy-financial reference values (pip install numpy-financial)
@@ -344,7 +344,7 @@ All three use the same Content-Security-Policy (`connect-src 'self'`, no third-p
 
 ## Privacy
 
-Everything runs in your browser: no backend, accounts, analytics, cookies or third-party scripts. Deals live in the URL hash (never sent to a server) and in localStorage; uploaded P&Ls are parsed locally. See [PRIVACY.md](PRIVACY.md).
+Everything runs in your browser: no backend, accounts, cookies or third-party scripts. Optional anonymous page and event counts (GoatCounter, no cookies, never any deal data) can be switched on at build time; see [PRIVACY.md](PRIVACY.md). Deals live in the URL hash (never sent to a server) and in localStorage; uploaded P&Ls are parsed locally. See [PRIVACY.md](PRIVACY.md).
 
 ## License
 

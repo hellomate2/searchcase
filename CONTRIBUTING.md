@@ -31,7 +31,7 @@ Before you push: `npm run typecheck && npm run lint && npm test && npm run e2e`.
 2. **Every rule and constant is cited.** SBA and IRS numbers sit next to the source in `sba.ts`, `seller.ts` or the README's Methodology table. Add the citation in the same change as the number.
 3. **A number change needs a test.** If you change a formula, a benchmark, or a default, expect to update `tests/` and, when the number appears in `docs/DEV-GUIDE.md`, the guide. `tests/guide.test.ts` fails when they disagree; that is the point.
 4. **Keep the Excel export in sync.** If `runModel` changes, change `src/export/xlsx.ts` and run `tests/xlsx.test.ts`. The goal is 0 mismatches.
-5. **No outside network calls, analytics or accounts.** The CSP forbids them and a test checks it.
+5. **No outside network calls or accounts.** The one exception is the optional GoatCounter image beacon in `src/analytics.ts` (page path and fixed event names only, never deal data). The CSP allows nothing else and `tests/deploy.test.ts` and `tests/analytics.test.ts` check it.
 6. **Examples are labeled.** Sample deals and case studies are invented. They must say so in the UI, the memo and the export (`isExample`).
 7. **No tax or legal advice.** Tax features keep their "Simplified. Not tax advice." label.
 

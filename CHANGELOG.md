@@ -2,6 +2,12 @@
 
 SearchCase was built in twelve phases in December 2026. This log is reconstructed from the repository (feature set, test files, screenshot scripts and docs); where a feature spans phases it is listed once under the phase that introduced it. Versioning: the app is not published to a registry, so entries are by phase rather than by semver.
 
+## Phase 12 follow-up: launch week (Dec 12, 2026)
+
+- **Optional anonymous usage counts** ([GoatCounter](https://www.goatcounter.com), no cookies). Off unless a build sets `VITE_GOATCOUNTER_CODE` (the deploy workflow reads the repository variable `GOATCOUNTER_CODE`). It counts page views with their referrer and 13 fixed events (example opened, deal created, listing pasted, optimizer run, compare used, LOI generated, loan package generated, investor one-pager opened, Excel export, lender package export, share link copied, and the two landing buttons). A request holds the page path (never the `#` part), the referring site's address and an event name, never deal data. Skipped for Do Not Track / Global Privacy Control, localhost and automated browsers. The landing page, app footer, PRIVACY.md and README say so, and say "no analytics" when it is off. The CSP gained `img-src https://*.goatcounter.com`; scripts and connections stay on the site. Code: `src/analytics.ts`, `src/analyticsCore.ts`; tests in `tests/analytics.test.ts`.
+- **Copy pass:** removed "in minutes" from the app's meta description, renamed the landing's "Credibility" label to "Sources", and made the Content-Security-Policy sentence accurate.
+- Tests: 326 unit and 61 end-to-end.
+
 ## Phase 12: launch kit, pipeline board, LOI, share links and a first-run tour (Dec 12, 2026)
 
 - **Launch kit** (`docs/launch/`): a 37-second demo video in 1920x1080 and a 36-second 1080x1350 vertical cut (`searchcase-demo-1920x1080.mp4`, `searchcase-demo-1080x1350.mp4`), recorded from the real app at 30 fps: the question up front, then paste a listing, the model (DSCR 1.68x, IRR 54.3%), the optimizer (1,332 mixes, IRR 54.3% → 69.4%, DSCR 2.03x), the loan package, the investor one-pager and Compare. Four 1600x900 images (`01-model.png` … `04-loan-package.png`), a 1200x630 social card (`og-image.png`, also `public/og.png`) cropped from the real UI, 32px and Apple touch icons, `twitter:image:alt`, and `DEPLOY.md` (GitHub Pages, Netlify, Vercel or Cloudflare Pages; `SITE_URL` is required for absolute social-card URLs). Every deal shown is an invented example and is labeled as one.

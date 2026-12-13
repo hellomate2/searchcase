@@ -1,11 +1,12 @@
 # Privacy
 
-SearchCase has no backend, no accounts, no analytics, no cookies and no third-party scripts.
+Your deal never leaves your browser. SearchCase has no backend, no accounts and no cookies. The only thing the public site measures is anonymous traffic, described below.
 
 * **Everything runs in your browser.** The model, Monte Carlo (in a web worker), Excel, .docx and zip exports are all computed on your device.
 * **Where your data lives.** The deal you are modeling is kept in the page URL (after the `#`, which browsers never send to the server) and in this browser's localStorage, along with your pipeline, saved deals and diligence checklists. Uploaded P&L files are parsed in the browser and never uploaded.
-* **Network requests.** The page loads its own files and, when you open the Industry data tab, its own `data/sba-7a.json` (public SBA data) from the same site. Nothing else is fetched and nothing is sent anywhere.
+* **Usage counts (optional, off by default).** A build can turn on [GoatCounter](https://www.goatcounter.com), a cookie-free counter, by setting `VITE_GOATCOUNTER_CODE`; the public site at hellomate2.github.io/searchcase does this once its code is set (the page says so when it is on). It receives: the page path (never the `#` part, so never a deal), the referring site's address without its query, and the name of one of 13 fixed events (`example-opened`, `deal-created`, `listing-pasted`, `optimizer-run`, `compare-used`, `loi-generated`, `loan-package-generated`, `investor-onepager-opened`, `excel-export`, `lender-package-export`, `share-link-copied`, `landing-example-cta`, `landing-own-listing-cta`). Events carry no numbers, names or text. Nothing is sent if your browser sends Do Not Track or Global Privacy Control, on localhost, or from automated browsers. The code is in `src/analytics.ts`, and `tests/analytics.test.ts` checks what a request can contain.
+* **Network requests.** The page loads its own files and, when you open the Industry data tab, its own `data/sba-7a.json` (public SBA data) from the same site. If usage counts are on, one tiny image request to your GoatCounter address is added per page view or event. Nothing else is fetched.
 * **Sharing.** A share link contains the whole deal, compressed. Anyone with the link can read those numbers, so share it only with people who should see them.
 * **Deleting your data.** Clear this site's data in your browser settings, or delete pipeline cards and saved deals in the app. Export JSON first if you want a backup.
 
-The suggested hosting configs (vercel.json, netlify.toml) set a Content-Security-Policy with `connect-src 'self'`, so the browser itself blocks requests to any other origin.
+The suggested hosting configs (vercel.json, netlify.toml) set a Content-Security-Policy that allows scripts and connections only to the site itself, plus images from `*.goatcounter.com` for the optional counter.

@@ -21,7 +21,7 @@ test.describe('phase 7: launch', () => {
     await expect(page.locator('[data-stat=loans]')).toHaveText('949,395');
     await expect(page.locator('[data-stat=prime]')).toHaveText('7.25%');
     await expect(page.locator('#faq details')).toHaveCount(6);
-    await expect(page.locator('#privacy')).toContainText('no analytics');
+    await expect(page.locator('#privacy')).toContainText('Your deal never leaves your browser');
     await expect(page.locator('footer')).toContainText('Built by Dev Lakhani · UC Berkeley');
     expect(await page.locator('.shot--light').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
     await page.getByTestId('hero-cta').click();

@@ -56,8 +56,8 @@
           <h1 id="hero-title">Know if a small business can carry its debt <span class="hero__accent">before you make an offer.</span></h1>
           <p class="hero__lede">Paste a broker listing. Get the SBA 7(a) loan, the lender's 1.25x DSCR test year by year, the financing mix that passes, and your IRR.</p>
           <div class="hero__ctas">
-            <a class="btn btn--primary btn--lg" href="./app/#example=hvac" data-testid="example-cta">Try an example deal</a>
-            <a class="btn btn--lg" href="./app/" data-testid="hero-cta">Start with your own listing</a>
+            <a class="btn btn--primary btn--lg" href="./app/#example=hvac" data-testid="example-cta" data-event="landing-example-cta">Try an example deal</a>
+            <a class="btn btn--lg" href="./app/" data-testid="hero-cta" data-event="landing-own-listing-cta">Start with your own listing</a>
           </div>
           <ul class="hero__ticks" aria-label="At a glance">
             <li>Free</li><li>No sign-up</li><li>Runs in your browser</li><li>Deal data stays on your device</li>
@@ -96,7 +96,7 @@
 
       <section id="data" class="lp-band" aria-labelledby="data-title">
         <div class="lp-wrap">
-          <p class="eyebrow">Credibility</p>
+          <p class="eyebrow">Sources</p>
           <h2 id="data-title">Built on real SBA data and the current SOP</h2>
           <p class="lp-sub">Not rules of thumb. The defaults and checks come from public sources you can verify, and every number in the Excel export is a live formula.</p>
           <dl class="stats">
@@ -105,7 +105,7 @@
             <div class="stat"><dt>SBA rulebook</dt><dd data-stat="sop">SOP 50 10 8.1</dd><dd class="stat__p">Effective Oct 1, 2026, with FY2027 guaranty-fee tiers, equity injection and seller-note rules.</dd></div>
             <div class="stat"><dt>Prime rate default</dt><dd data-stat="prime">7.25%</dd><dd class="stat__p">WSJ Prime, effective Dec 10, 2026. SBA 7(a) rates are quoted as Prime plus a spread.</dd></div>
             <div class="stat"><dt>Excel formulas reconciled</dt><dd data-stat="formulas">80,136</dd><dd class="stat__p">Recalculated in LibreOffice across 27 workbooks with 0 mismatches against the in-app model.</dd></div>
-            <div class="stat"><dt>Automated tests</dt><dd data-stat="tests">380</dd><dd class="stat__p">Unit, property-based and end-to-end tests run against the production build.</dd></div>
+            <div class="stat"><dt>Automated tests</dt><dd data-stat="tests">387</dd><dd class="stat__p">Unit, property-based and end-to-end tests run against the production build.</dd></div>
           </dl>
           <div class="chargeoff card">
             <h3>Charge-off rates differ by industry. The model tells you which one you're in.</h3>
@@ -153,7 +153,7 @@
         <span class="feature__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>
         <div>
           <h2 id="privacy-title">Your deal stays on your device</h2>
-          <p>There is no server-side storage, no analytics and no third-party scripts. Deals, your pipeline and checklists are saved in this browser's local storage. A share link puts the deal in the part of the URL after <code>#</code>, which browsers never send to a server. The site's Content-Security-Policy only allows connections to itself.</p>
+          <p>%PRIVACY_SENTENCE% There is no server-side storage and no third-party scripts. Deals, your pipeline and checklists are saved in this browser's local storage. A share link puts the deal in the part of the URL after <code>#</code>, which browsers never send to a server. The site's Content-Security-Policy blocks scripts and data connections to other sites.</p>
         </div>
       </section>
 
