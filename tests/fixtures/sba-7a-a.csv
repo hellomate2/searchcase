@@ -1,0 +1,11 @@
+AsOfDate,ApprovalFY,NaicsCode,NaicsDescription,GrossApproval,TermInMonths,LoanStatus,GrossChargeOffAmount,BankName,ProjectState,BorrState,BorrStreet,BusinessAge
+"2026-09-30","2012","238220","Plumbing, Heating, and Air-Conditioning Contractors","100000.0","120.0","P I F","0.0","Bank A","TX","TX","1 Elm","Existing, 5 or more years"
+"2026-09-30","2013","238220","Plumbing, Heating, and Air-Conditioning Contractors","200000.0","120.0","CHGOFF","150000.0","Bank B","TX","TX","2 Elm","Existing, 5 or more years"
+"2026-09-30","2014","238220","Plumbing, Heating, and Air-Conditioning Contractors","300000.0","84.0","EXEMPT","0.0","Bank A","CA","CA","3 Elm","Existing, 5 or more years"
+"2026-09-30","2015","238220","Plumbing, Heating, and Air-Conditioning Contractors","400000.0","120.0","CANCLD","0.0","Bank A","TX","TX","4 Elm","Existing, 5 or more years"
+"2026-09-30","2018","238220","Plumbing, Heating, and Air-Conditioning Contractors","500000.0","120.0","CHGOFF","400000.0","Bank A","TX","TX","5 Elm","Change of Ownership"
+"2026-09-30","2019","238220","Plumbing, Heating & AC (old title)","900000.0","120.0","P I F","0.0","Bank C","","TX","6 Elm","Change of Ownership"
+"2026-09-30","2012","621210","Offices of Dentists","600000.0","120.0","P I F","0.0","Smith, Jones ""DDS"" Bank","CA","CA","7 Elm","Existing, 5 or more years"
+"2026-09-30","2016","621210","Offices of Dentists","50000.0","60.0","COMMIT","0.0","Bank C","CA","CA","8 Elm","Startup, Loan Funds will Open Business"
+"2026-09-30","2011","999","Bad code","75000.0","60.0","P I F","0.0","Bank C","OH","OH","9 Elm","Unanswered"
+"2026-09-30","2011","238220","Plumbing, Heating, and Air-Conditioning Contractors","","60.0","P I F","0.0","Bank C","OH","OH","10 Elm","Unanswered"

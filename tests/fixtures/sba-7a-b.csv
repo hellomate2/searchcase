@@ -1,0 +1,4 @@
+AsOfDate,ApprovalFY,NaicsCode,NaicsDescription,GrossApproval,TermInMonths,LoanStatus,GrossChargeOffAmount,BankName,ProjectState,BorrState,BorrStreet,BusinessAge
+"2026-09-30","2023","238220","Plumbing, Heating, and Air-Conditioning Contractors","1000000.0","120.0","EXEMPT","0.0","Bank  A","TX","TX","11 Elm","Change of Ownership"
+"2026-09-30","2024","812310","Coin-Operated Laundries and Drycleaners","300000.0","120.0","EXEMPT","0.0","Bank B","NY","NY","12 Main
+Suite 4","Existing or more than 2 years old"

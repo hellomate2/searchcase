@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SearchCase: a free, in-browser modeler for buying a small business. SBA 7(a) sizing from the current SOP, DSCR, seller notes, search fund returns, stress tests and real SBA loan history." />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Link previews. %OG_IMAGE% / %SITE_URL% are filled in at build time from SITE_URL (see vite.config.ts). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SearchCase" />
+    <meta property="og:title" content="SearchCase · Model a small-business acquisition in your browser" />
+    <meta property="og:description" content="SBA 7(a) rules from the current SOP, DSCR, seller notes, search fund IRR, Monte Carlo, QoE and real SBA loan history. Free, no sign-up, runs entirely in your browser." />
+    <meta property="og:image" content="%OG_IMAGE%" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SearchCase: SBA 7(a) loan, cash to close, DSCR and IRR for an illustrative HVAC deal" />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SearchCase · Model a small-business acquisition in your browser" />
+    <meta name="twitter:description" content="SBA 7(a) financing, DSCR, seller notes, search fund returns and real SBA loan history. Runs entirely in your browser." />
+    <meta name="twitter:image" content="%OG_IMAGE%" />
+    <meta name="twitter:image:alt" content="SearchCase: SBA 7(a) loan, cash to close, DSCR and IRR for an illustrative HVAC deal" />
+    <title>SearchCase · Know if a small business can carry its debt</title>
+  </head>
+  <body class="lp">
+    <a class="skip" href="#top">Skip to content</a>
+    <header class="lp-nav">
+      <div class="lp-wrap lp-nav__in">
+        <a class="brand" href="./" aria-label="SearchCase home">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--brand)" /><path d="M8 21.5l5-5 4 3.5 7-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><circle cx="24" cy="12" r="2" fill="#fff" /></svg>
+          <span class="brand__name">SearchCase</span>
+        </a>
+        <nav class="lp-links" aria-label="Page">
+          <a href="#features">Features</a>
+          <a href="#data">Data</a>
+          <a href="#faq">FAQ</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
+        <div class="lp-nav__right">
+          <button type="button" class="tb-btn tb-btn--icon" id="theme-toggle" aria-label="Switch to dark mode">
+            <svg class="i-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          </button>
+          <a class="btn btn--primary" href="./app/" data-testid="nav-cta">Open the modeler</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero lp-wrap" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <p class="eyebrow">For searchers, SBA buyers and students</p>
+          <h1 id="hero-title">Know if a small business can carry its debt <span class="hero__accent">before you make an offer.</span></h1>
+          <p class="hero__lede">Paste a broker listing. Get the SBA 7(a) loan, the lender's 1.25x DSCR test year by year, the financing mix that passes, and your IRR.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary btn--lg" href="./app/#example=hvac" data-testid="example-cta">Try an example deal</a>
+            <a class="btn btn--lg" href="./app/" data-testid="hero-cta">Start with your own listing</a>
+          </div>
+          <ul class="hero__ticks" aria-label="At a glance">
+            <li>Free</li><li>No sign-up</li><li>Runs in your browser</li><li>Deal data stays on your device</li>
+          </ul>
+        </div>
+        <figure class="hero__visual">
+          <div class="frame">
+            <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>searchcase · modeler</span></div>
+            <img class="shot shot--light" fetchpriority="high" src="./landing/app-light.webp" width="1060" height="700" alt="The SearchCase modeler: sources and uses, year-one DSCR of 1.79x against a 1.25x lender minimum, and a 54% buyer IRR for an example HVAC company" />
+            <img class="shot shot--dark" loading="lazy" src="./landing/app-dark.webp" width="1060" height="700" alt="" aria-hidden="true" />
+          </div>
+          <div class="float float--a" aria-hidden="true"><span>Year-1 DSCR</span><b>1.79x</b><em>needs 1.25x</em></div>
+          <div class="float float--b" aria-hidden="true"><span>SBA loan</span><b>$1.81M</b><em>SOP 50 10 8.1</em></div>
+          <figcaption class="sr-only">Screenshot of the modeler with an illustrative HVAC deal.</figcaption>
+        </figure>
+      </section>
+
+      <section id="features" class="lp-wrap features" aria-labelledby="features-title">
+        <h2 id="features-title" class="sr-only">What it does</h2>
+        <article class="feature">
+          <span class="feature__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16" /><path d="M8 15l3-4 3 2 5-6" /></svg></span>
+          <h3>Underwrite in a minute</h3>
+          <p>Paste a listing or type price, revenue and cash flow. Out come the SBA loan, guaranty fee, cash to close, DSCR by year and your IRR. Pro mode adds seller-note standby, QoE haircuts and taxes.</p>
+        </article>
+        <article class="feature">
+          <span class="feature__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" /><path d="M9 12l2 2 4-4" /></svg></span>
+          <h3>Stress it like a lender</h3>
+          <p>Search 1,332 financing mixes against the SBA's equity, loan-cap and 1.25x DSCR rules and apply the best. Then stress it: sensitivity grids, a Monte Carlo run, red flags tied to SOP rules, and how loans in the industry performed.</p>
+        </article>
+        <article class="feature">
+          <span class="feature__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M8 14h3M8 17h6" /></svg></span>
+          <h3>Own it after close</h3>
+          <p>Track actuals against the plan, test DSCR and leverage covenants before a breach lands, see the value-creation bridge, and print a board pack. Export everything to Excel with live formulas.</p>
+        </article>
+      </section>
+
+      <section id="data" class="lp-band" aria-labelledby="data-title">
+        <div class="lp-wrap">
+          <p class="eyebrow">Credibility</p>
+          <h2 id="data-title">Built on real SBA data and the current SOP</h2>
+          <p class="lp-sub">Not rules of thumb. The defaults and checks come from public sources you can verify, and every number in the Excel export is a live formula.</p>
+          <dl class="stats">
+            <div class="stat"><dt>SBA 7(a) loans analyzed</dt><dd data-stat="loans">949,395</dd><dd class="stat__p">Every 7(a) loan in SBA's public FOIA file, FY2010 through Sep 30, 2026.</dd></div>
+            <div class="stat"><dt>Industries (NAICS codes)</dt><dd data-stat="naics">1,105</dd><dd class="stat__p">Loan sizes, terms and charge-off rates for the business you're looking at.</dd></div>
+            <div class="stat"><dt>SBA rulebook</dt><dd data-stat="sop">SOP 50 10 8.1</dd><dd class="stat__p">Effective Oct 1, 2026, with FY2027 guaranty-fee tiers, equity injection and seller-note rules.</dd></div>
+            <div class="stat"><dt>Prime rate default</dt><dd data-stat="prime">7.25%</dd><dd class="stat__p">WSJ Prime, effective Dec 10, 2026. SBA 7(a) rates are quoted as Prime plus a spread.</dd></div>
+            <div class="stat"><dt>Excel formulas reconciled</dt><dd data-stat="formulas">80,136</dd><dd class="stat__p">Recalculated in LibreOffice across 27 workbooks with 0 mismatches against the in-app model.</dd></div>
+            <div class="stat"><dt>Automated tests</dt><dd data-stat="tests">380</dd><dd class="stat__p">Unit, property-based and end-to-end tests run against the production build.</dd></div>
+          </dl>
+          <div class="chargeoff card">
+            <h3>Charge-off rates differ by industry. The model tells you which one you're in.</h3>
+            <p class="muted">Share of resolved SBA 7(a) loans (FY2010–2016 approvals) that were charged off.</p>
+            <ul class="bars" aria-label="Charge-off rate by industry">
+              <li><span>Restaurants</span><i style="--w: 100%"></i><b>10.2%</b></li>
+              <li><span>HVAC contractors</span><i style="--w: 62.7%"></i><b>6.4%</b></li>
+              <li><span>Laundromats</span><i style="--w: 46.1%"></i><b>4.7%</b></li>
+              <li><span>Dentists</span><i style="--w: 29.4%"></i><b>3.0%</b></li>
+            </ul>
+            <p class="fine">Source: SBA 7(a) FOIA loan-level data (data.sba.gov), snapshot as of Sep 30, 2026.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="lp-wrap faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details open>
+          <summary>Who is this for?</summary>
+          <p>Anyone sizing up a small-business purchase: self-funded and traditional search fund searchers, first-time SBA buyers, and students learning how leveraged acquisitions work. Simple mode asks for three numbers; Pro mode exposes every assumption.</p>
+        </details>
+        <details>
+          <summary>Is it free? Do I need an account?</summary>
+          <p>Yes, it's free, and there is no account. Open the modeler and start typing.</p>
+        </details>
+        <details>
+          <summary>How accurate is it?</summary>
+          <p>It follows SBA SOP 50 10 8.1 for loan structure, fees and equity rules, and uses SBA's own loan history for industry benchmarks. The Excel export rebuilds the model as live formulas and is checked cell by cell against the app. It is still a model: real terms depend on your lender, the quality of earnings, and diligence.</p>
+        </details>
+        <details>
+          <summary>What can I export?</summary>
+          <p>An Excel workbook with live formulas, a one-page investment memo, an SBA loan package, an investor one-pager, an LOI draft, a lender package (.zip) and, after close, a board pack. Share links carry the whole deal in the URL.</p>
+        </details>
+        <details>
+          <summary>Does it work for deals without an SBA loan?</summary>
+          <p>Yes. Switch the senior debt to a conventional loan, add a seller note or an earnout, or model a traditional search fund with investor preferred return and searcher equity vesting.</p>
+        </details>
+        <details>
+          <summary>Is this financial, legal or tax advice?</summary>
+          <p>No. SearchCase is an educational modeling tool. Talk to your lender, a CPA and an attorney before you sign anything.</p>
+        </details>
+      </section>
+
+      <section id="privacy" class="lp-wrap privacy card" aria-labelledby="privacy-title">
+        <span class="feature__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>
+        <div>
+          <h2 id="privacy-title">Your deal stays on your device</h2>
+          <p>There is no server-side storage, no analytics and no third-party scripts. Deals, your pipeline and checklists are saved in this browser's local storage. A share link puts the deal in the part of the URL after <code>#</code>, which browsers never send to a server. The site's Content-Security-Policy only allows connections to itself.</p>
+        </div>
+      </section>
+
+      <section class="lp-wrap final-cta">
+        <h2>Run your first deal in under a minute.</h2>
+        <a class="btn btn--primary btn--lg" href="./app/">Open the modeler →</a>
+      </section>
+    </main>
+
+    <footer class="lp-foot">
+      <div class="lp-wrap lp-foot__in">
+        <p><b>SearchCase</b> · Built by Dev Lakhani · UC Berkeley</p>
+        <p class="muted">Educational tool, not financial, legal or tax advice. MIT licensed.</p>
+      </div>
+    </footer>
+    <script type="module" src="/src/landing/landing.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+// Phase 4 visual checks: Financials / QoE, NWC peg, Structure & taxes
+import { chromium } from 'playwright';
+import { mkdirSync } from 'node:fs';
+const BASE = process.env.BASE || 'http://localhost:4317/app/';
+const OUT = process.env.OUT || 'screenshots-review';
+mkdirSync(OUT, { recursive: true });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const errors = [];
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 960 }, deviceScaleFactor: 2 });
+const p = await ctx.newPage();
+p.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+p.on('pageerror', (e) => errors.push(String(e)));
+const hide = () => p.addStyleTag({ content: '.toast{display:none!important} .topbar{position:static!important}' });
+await p.goto(BASE + '#example=hvac');
+await p.reload();
+await p.waitForSelector('.kpis');
+const tb = await p.$eval('.topbar', (e) => e.getBoundingClientRect().height);
+console.log('topbar height', tb);
+await p.getByRole('button', { name: 'Financials', exact: true }).click();
+await p.getByRole('button', { name: 'Example with adjustments' }).click();
+await p.waitForSelector('[data-testid=ledger]');
+await hide();
+await p.screenshot({ path: OUT + '/20-financials-full.png', fullPage: true });
+await (await p.$('section[aria-labelledby=fin-ledger]')).screenshot({ path: OUT + '/20-qoe-ledger.png' });
+await (await p.$('.grids')).screenshot({ path: OUT + '/20-qoe-trends.png' });
+await p.getByRole('button', { name: 'Use in model' }).click();
+await (await p.$('section[aria-labelledby=fin-push]')).screenshot({ path: OUT + '/20-qoe-push.png' });
+await p.getByRole('tab', { name: 'Working capital peg' }).click();
+await p.getByRole('button', { name: 'Load 12-month example' }).click();
+await p.getByRole('button', { name: 'Apply true-up to sources & uses' }).click();
+await hide();
+await p.screenshot({ path: OUT + '/21-nwc-full.png', fullPage: true });
+await (await p.$('.page--fin > .grids')).screenshot({ path: OUT + '/21-nwc-peg.png' });
+await p.getByRole('button', { name: 'Structure', exact: true }).click();
+await p.waitForSelector('[data-testid=seller-table]');
+await p.getByRole('radio', { name: 'Asset purchase' }).click();
+for (const [l, v] of [['Class IV: inventory', '120000'], ['Class V: equipment & vehicles', '350000'], ['Class VI: non-compete', '50000']]) {
+  const f = p.getByLabel(l);
+  await f.fill(v);
+  await f.blur();
+}
+await p.waitForTimeout(300);
+await hide();
+await p.screenshot({ path: OUT + '/22-structure-full.png', fullPage: true });
+await (await p.$('.page--structure > .grids')).screenshot({ path: OUT + '/22-structure-ppa.png' });
+await (await p.$('section[aria-labelledby=st-seller]')).screenshot({ path: OUT + '/22-seller-view.png' });
+const irrBox = p.getByRole('textbox', { name: 'Buyer IRR at least' });
+await irrBox.fill('45');
+await irrBox.blur();
+await p.waitForTimeout(200);
+await (await p.$('section[aria-labelledby=st-neg]')).screenshot({ path: OUT + '/22-negotiation.png' });
+await irrBox.fill('25');
+await irrBox.blur();
+console.log('best:', (await p.textContent('[data-testid=neg-best]')).replace(/\s+/g, ' '));
+await p.getByRole('button', { name: 'Model', exact: true }).click();
+await p.waitForSelector('.kpis');
+console.log('kpis:', (await p.$$eval('.kpis .kpi', (k) => k.map((x) => x.innerText.replace(/\n/g, ' ')))).join(' | '));
+await p.screenshot({ path: OUT + '/23-model-after.png' });
+// mobile
+const m = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+const mp = await m.newPage();
+mp.on('pageerror', (e) => errors.push(String(e)));
+for (const v of ['financials', 'structure']) {
+  await mp.goto(BASE + '#example=hvac');
+  await mp.reload();
+  await mp.waitForSelector('.kpis');
+  await mp.goto(BASE + '#view=' + v + '&example=hvac');
+  await mp.waitForSelector('.page__head');
+  if (v === 'financials') await mp.getByRole('button', { name: 'Example with adjustments' }).click();
+  await mp.waitForTimeout(300);
+  console.log('mobile', v, 'scrollWidth', await mp.evaluate(() => document.documentElement.scrollWidth));
+  console.log(await mp.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > 392 && (!e.parentElement?.closest('.scroll-x'))).slice(0, 8).map((e) => e.tagName + '.' + e.className + ' ' + Math.round(e.getBoundingClientRect().right))));
+  await mp.screenshot({ path: OUT + '/24-mobile-' + v + '.png' });
+}
+console.log('errors', errors.length, errors.slice(0, 5));
+await browser.close();

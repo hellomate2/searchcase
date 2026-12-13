@@ -1,0 +1,82 @@
+// Phase 6 visual checks: add-ons / value creation, Own (actuals & covenants), board pack
+import { chromium } from 'playwright';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { openTab } from './lib-tabs.mjs';
+const BASE = process.env.BASE || 'http://localhost:4317/app/';
+const OUT = process.env.OUT || 'screenshots-review';
+const DOCS = process.env.DOCS || '';
+mkdirSync(OUT, { recursive: true });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const errors = [];
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 960 }, deviceScaleFactor: 2 });
+const p = await ctx.newPage();
+p.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+p.on('pageerror', (e) => errors.push(String(e)));
+const hide = () => p.addStyleTag({ content: '.toast{display:none!important} .topbar{position:static!important}' });
+const shot = async (el, name) => { await el.screenshot({ path: OUT + '/' + name }); if (DOCS) await el.screenshot({ path: DOCS + '/' + name }); };
+await p.goto(BASE + '#example=hvac');
+await p.reload();
+await p.waitForSelector('.kpis');
+// add-ons
+await p.locator('summary', { hasText: 'Add-on acquisitions' }).click();
+await p.getByRole('button', { name: '+ Add an add-on acquisition' }).click();
+await p.getByRole('button', { name: '+ Add an add-on acquisition' }).click();
+await openTab(p, 'Value creation');
+await p.waitForSelector('[data-testid=vc-split]');
+await hide();
+await p.screenshot({ path: OUT + '/30-value-creation-full.png', fullPage: true });
+const vc = await p.$('#panel-value-creation, [role=tabpanel]');
+await shot(vc, 'value-creation.png');
+console.log('vc:', (await p.textContent('[data-testid=vc-split]')).replace(/\s+/g, ' '));
+// own (fresh deal without add-ons so the example reads cleanly)
+await p.goto(BASE + '#example=hvac');
+await p.reload();
+await p.waitForSelector('.kpis');
+await p.getByRole('button', { name: 'Own', exact: true }).click();
+await p.getByTestId('own-close').fill('2027-01');
+await p.getByTestId('own-example').click();
+await p.waitForSelector('[data-testid=variance-table]');
+await hide();
+await p.waitForTimeout(300);
+await p.screenshot({ path: OUT + '/31-own-full.png', fullPage: true });
+console.log('own kpis:', (await p.$$eval('[data-testid=own-kpis] .kpi', (k) => k.map((x) => x.innerText.replace(/\n/g, ' ')))).join(' | '));
+console.log('warning:', await p.textContent('[data-testid=own-warning-text]'));
+// composite: kpis + alert + dscr chart + covenant table
+const box = await p.evaluate(() => {
+  const els = ['[data-testid=own-kpis]', '[data-testid=own-warning-text]', 'section[aria-labelledby=own-dscr-chart]'].map((s) => document.querySelector(s).getBoundingClientRect());
+  const top = Math.min(...els.map((r) => r.top)) + window.scrollY - 12;
+  const bottom = Math.max(...els.map((r) => r.bottom)) + window.scrollY + 12;
+  const left = Math.min(...els.map((r) => r.left)) - 12;
+  const right = Math.max(...els.map((r) => r.right)) + 12;
+  return { x: left, y: top, width: right - left, height: bottom - top };
+});
+await p.screenshot({ path: OUT + '/own-covenants.png', clip: box, fullPage: true });
+if (DOCS) await p.screenshot({ path: DOCS + '/own-covenants.png', clip: box, fullPage: true });
+await (await p.$('section[aria-labelledby=own-tests]')).screenshot({ path: OUT + '/31-own-tests.png' });
+await (await p.$('section[aria-labelledby=own-runway]')).screenshot({ path: OUT + '/31-own-runway.png' });
+await (await p.$('section[aria-labelledby=own-actuals]')).screenshot({ path: OUT + '/31-own-actuals.png' });
+// board
+await p.getByTestId('open-board').click();
+await p.waitForSelector('[data-testid=board-pack]');
+await hide();
+await p.waitForTimeout(300);
+await p.screenshot({ path: OUT + '/32-board-full.png', fullPage: true });
+await shot(await p.$('[data-testid=board-pack]'), 'board-pack.png');
+const pdf = await p.pdf({ format: 'Letter', printBackground: true });
+writeFileSync(OUT + '/board-pack.pdf', pdf);
+console.log('pdf bytes', pdf.length, 'pages', (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length);
+console.log('subject:', await p.inputValue('[data-testid=update-subject]'));
+// mobile
+const m = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+const mp = await m.newPage();
+mp.on('pageerror', (e) => errors.push(String(e)));
+await mp.goto(BASE + '#example=hvac&view=own');
+await mp.waitForSelector('[data-testid=own-example]');
+await mp.getByTestId('own-close').fill('2027-01');
+await mp.getByTestId('own-example').click();
+await mp.waitForSelector('[data-testid=variance-table]');
+await mp.screenshot({ path: OUT + '/33-own-mobile.png', fullPage: true });
+const ow = await mp.evaluate(() => document.documentElement.scrollWidth);
+console.log('mobile scrollWidth', ow);
+console.log('errors:', errors.length ? errors : 'none');
+await browser.close();

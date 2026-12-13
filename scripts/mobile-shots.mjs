@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })).newPage();
+await p.goto('http://localhost:4317/#example=laundromat'); await p.waitForSelector('.kpis');
+await p.screenshot({ path: 'screenshots-review/08-mobile-top.png' });
+await p.evaluate(() => window.scrollTo(0, 900)); await p.waitForTimeout(100);
+await p.screenshot({ path: 'screenshots-review/08-mobile-mid.png' });
+await p.getByRole('button', { name: 'Edit assumptions' }).click();
+await p.evaluate(() => document.querySelector('.sidebar').scrollIntoView()); await p.waitForTimeout(100);
+await p.screenshot({ path: 'screenshots-review/08-mobile-inputs.png' });
+await b.close();

@@ -1,0 +1,154 @@
+{
+ "_label": "INVENTED test listings. Every business, city, name and number below is made up to exercise the parser in typical formats. None is a real listing and nothing was copied from any site.",
+ "listings": [
+  {
+   "id": "bbs-nextline",
+   "style": "BizBuySell-style block: label on one line, value on the next",
+   "text": "Profitable Commercial Cleaning Company with Recurring Contracts\nRidgeline, CO\n\nAsking Price:\n$1,450,000\nCash Flow:\n$455,000\nGross Revenue:\n$2,300,000\nEBITDA:\n$360,000\nInventory:\n$12,000 (included in asking price)\nFF&E:\n$85,000 (included in asking price)\nReal Estate:\nLeased\nEmployees:\n18\nEstablished:\n2009\nCategory:\nCleaning & Janitorial Services\nLocation:\nRidgeline, CO",
+   "expected": {
+    "askingPrice": 1450000,
+    "revenue": 2300000,
+    "sde": 455000,
+    "ebitda": 360000,
+    "inventory": 12000,
+    "ffe": 85000,
+    "industry": "Cleaning & Janitorial Services",
+    "location": "Ridgeline, CO",
+    "established": 2009,
+    "name": "Profitable Commercial Cleaning Company with Recurring Contracts",
+    "confidence": {
+     "askingPrice": "high",
+     "revenue": "high",
+     "sde": "high",
+     "ebitda": "high",
+     "industry": "high",
+     "location": "high"
+    },
+    "realEstateInclusion": "leased",
+    "inventoryInclusion": "included"
+   }
+  },
+  {
+   "id": "inline-colon",
+   "style": "Inline \"Label: value\" lines with (SDE) in the label and a real-estate asking price",
+   "text": "Established Plumbing Company - Service Agreements\nLocation: Brookfield, TX\nAsking Price: $2,100,000\nGross Revenue: $3,850,000\nCash Flow (SDE): $720,000\nEBITDA: $585,000\nInventory: $60,000 (not included in asking price)\nFF&E: $240,000\nReal Estate: $900,000 (available separately)\nYear Established: 1998\nIndustry: Plumbing",
+   "expected": {
+    "askingPrice": 2100000,
+    "revenue": 3850000,
+    "sde": 720000,
+    "ebitda": 585000,
+    "inventory": 60000,
+    "ffe": 240000,
+    "realEstate": 900000,
+    "industry": "Plumbing",
+    "location": "Brookfield, TX",
+    "established": 1998,
+    "confidence": {
+     "askingPrice": "high",
+     "sde": "high"
+    },
+    "inventoryInclusion": "excluded"
+   }
+  },
+  {
+   "id": "tab-table",
+   "style": "Tab-separated key/value table pasted from a web page",
+   "text": "Lakeside Landscaping & Snow Removal\nAsking Price\t$985,000\nGross Sales\t$1,720,000\nSeller's Discretionary Earnings\t$410,000\nInventory\t$25,000\nFurniture, Fixtures & Equipment\t$310,000\nReal Estate\tNot included\nLocation\tGreenfield, MI\nBusiness Type\tLandscaping",
+   "expected": {
+    "askingPrice": 985000,
+    "revenue": 1720000,
+    "sde": 410000,
+    "inventory": 25000,
+    "ffe": 310000,
+    "industry": "Landscaping",
+    "location": "Greenfield, MI",
+    "realEstateInclusion": "excluded",
+    "confidence": {
+     "askingPrice": "high",
+     "revenue": "high",
+     "sde": "high"
+    }
+   }
+  },
+  {
+   "id": "prose-teaser",
+   "style": "Broker email teaser written as sentences",
+   "text": "Established HVAC contractor in the Phoenix area, in business since 2004. The company is priced at $1.95 million and generates $3.1 million in annual revenue with $612,000 in SDE. Equipment and vehicles are valued at approximately $250,000. Ideal for an owner-operator.",
+   "expected": {
+    "askingPrice": 1950000,
+    "revenue": 3100000,
+    "sde": 612000,
+    "ffe": 250000,
+    "established": 2004,
+    "industry": "HVAC / home services",
+    "confidence": {
+     "askingPrice": "medium",
+     "revenue": "low",
+     "sde": "low"
+    }
+   }
+  },
+  {
+   "id": "cim-bullets",
+   "style": "CIM-style bullet list with MM and K abbreviations",
+   "text": "Project Cedar - Specialty Auto Body Group\n• Asking price: $4.2MM\n• Revenue: $5.8MM\n• Adjusted EBITDA: $780K\n• SDE: $1.05MM\n• Inventory: $90K\n• Real estate: $1.8MM (included in price)\n• Location: Dunmore, PA",
+   "expected": {
+    "askingPrice": 4200000,
+    "revenue": 5800000,
+    "sde": 1050000,
+    "ebitda": 780000,
+    "inventory": 90000,
+    "realEstate": 1800000,
+    "location": "Dunmore, PA",
+    "industry": "Auto repair",
+    "realEstateInclusion": "included",
+    "confidence": {
+     "askingPrice": "high",
+     "revenue": "high",
+     "sde": "high",
+     "ebitda": "high"
+    }
+   }
+  },
+  {
+   "id": "messy",
+   "style": "Messy listing: a range, a duplicated label with different values, a multiple, and no revenue",
+   "text": "Neighborhood Restaurant & Bar - Turnkey\nLocation: Harbor City, FL\nPrice: $650,000\nCash flow: $180,000 - $210,000\nPrice / cash flow multiple: 3.4x\nSales (2024): $1,100,000\nSales (2025): $1,240,000\nOwner works 50 hours a week.",
+   "expected": {
+    "askingPrice": 650000,
+    "sde": 180000,
+    "revenue": 1100000,
+    "industry": "Restaurant",
+    "location": "Harbor City, FL",
+    "confidence": {
+     "askingPrice": "medium",
+     "sde": "low",
+     "revenue": "medium"
+    }
+   }
+  },
+  {
+   "id": "suspect",
+   "style": "Numbers that do not add up (SDE above revenue, EBITDA above SDE)",
+   "text": "Quick Lube Franchise Location\nAsking Price: $150,000\nRevenue: $400,000\nSDE: $900,000\nEBITDA: $950,000",
+   "expected": {
+    "askingPrice": 150000,
+    "revenue": 400000,
+    "sde": 900000,
+    "ebitda": 950000,
+    "warnings": [
+     "SDE",
+     "EBITDA"
+    ]
+   }
+  },
+  {
+   "id": "junk",
+   "style": "Text with no listing numbers",
+   "text": "Hello,\n\nJust checking in about the thing we discussed. Call me when you are free. Thanks!\n\nSam",
+   "expected": {
+    "none": true
+   }
+  }
+ ]
+}

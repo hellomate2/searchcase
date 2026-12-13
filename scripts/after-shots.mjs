@@ -1,0 +1,45 @@
+// Phase 7 "after" screenshots for docs/ux/. Needs: npx vite preview --port 4317
+import { chromium } from 'playwright';
+import { openTab } from './lib-tabs.mjs';
+const ROOT = process.env.ROOT || 'http://localhost:4317/';
+const OUT = 'docs/ux';
+const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+async function page(theme, w = 1440, h = 900, pro = false) {
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: theme });
+  if (pro) await ctx.addInitScript(() => localStorage.setItem('searchcase:pro', 'true'));
+  return ctx.newPage();
+}
+const settle = (p) => p.waitForTimeout(700);
+let p = await page('light');
+await p.goto(ROOT); await settle(p);
+await p.screenshot({ path: OUT + '/after-landing.png' });
+await p.screenshot({ path: OUT + '/after-landing-full.png', fullPage: true });
+await p.goto(ROOT + 'app/'); await settle(p);
+await p.screenshot({ path: OUT + '/after-welcome.png' });
+await p.getByTestId('qs-price').fill('1,500,000');
+await p.getByTestId('qs-revenue').fill('2,500,000');
+await p.getByTestId('qs-sde').fill('450,000');
+await p.getByTestId('qs-industry').fill('HVAC');
+await p.getByTestId('qs-submit').click();
+await p.locator('.kpis').waitFor(); await settle(p);
+await p.screenshot({ path: OUT + '/after-first-result.png' });
+p = await page('dark');
+await p.goto(ROOT); await settle(p);
+await p.screenshot({ path: OUT + '/after-landing-dark.png' });
+p = await page('light', 1440, 900, true);
+await p.goto(ROOT + 'app/#example=hvac'); await p.locator('.kpis').waitFor(); await settle(p);
+await p.screenshot({ path: OUT + '/after-model.png' });
+await openTab(p, 'Value creation'); await settle(p);
+await p.screenshot({ path: OUT + '/after-value-creation.png' });
+p = await page('dark', 1440, 900, true);
+await p.goto(ROOT + 'app/#example=hvac'); await p.locator('.kpis').waitFor(); await settle(p);
+await p.screenshot({ path: OUT + '/after-model-dark.png' });
+await openTab(p, 'Sensitivity'); await settle(p);
+await p.screenshot({ path: OUT + '/after-sensitivity-dark.png' });
+p = await page('light', 390, 844);
+await p.goto(ROOT); await settle(p);
+await p.screenshot({ path: OUT + '/after-mobile-landing.png' });
+await p.goto(ROOT + 'app/#example=hvac'); await p.locator('.kpis').waitFor(); await settle(p);
+await p.screenshot({ path: OUT + '/after-mobile-model.png' });
+await b.close();
+console.log('done');
